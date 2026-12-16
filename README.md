@@ -120,12 +120,13 @@ currently:
 </td>
 <td width="50%" valign="top">
 
-### ☁️ Cloud Anomaly Detection
-> Machine-learning-based cloud infrastructure monitoring.
+### 🏥 HealthBridge – Healthcare Application
+> A microservices-based healthcare platform built to provide scalable and efficient healthcare services through modern web technologies.
 
-<img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" />
-<img src="https://img.shields.io/badge/Machine%20Learning-FF6F00?style=flat-square&logo=tensorflow&logoColor=white" />
-<img src="https://img.shields.io/badge/Cloud-232F3E?style=flat-square&logo=amazonwebservices&logoColor=white" />
+<img src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB" />
+<img src="https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white" />
+<img src="https://img.shields.io/badge/Express.js-000000?style=flat-square&logo=express&logoColor=white" />
+<img src="https://img.shields.io/badge/AWS-232F3E?style=flat-square&logo=amazonwebservices&logoColor=FF9900" />
 
 </td>
 </tr>
