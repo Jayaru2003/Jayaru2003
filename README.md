@@ -137,7 +137,7 @@ currently:
 ## 📊 GitHub Analytics
 
 <p align="center">
-  <img height="175" src="https://github-readme-stats.vercel.app/api?username=Jayaru2003&show_icons=true&theme=tokyonight&hide_border=true&count_private=true&include_all_commits=true&rank_icon=github&border_radius=12" />
+  <img height="175" src="https://github-readme-stats.vercel.app/api?username=Jayaru2003&show_icons=true&theme=tokyonight&hide_border=true&count_private=true&rank_icon=github&border_radius=12" />
   <img height="175" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Jayaru2003&layout=compact&theme=tokyonight&hide_border=true&border_radius=12&langs_count=8" />
 </p>
 
