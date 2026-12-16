@@ -146,7 +146,7 @@ currently:
 </p>
 
 <p align="center">
-  <img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=Jayaru2003&theme=tokyo-night&hide_border=true&area=true&radius=12" />
+  <img width="100%" src="https://github-readme-activity-graph-dun.vercel.app/graph?username=Jayaru2003&theme=tokyo-night&hide_border=true&area=true&radius=12" />
 </p>
 
 <!-- ═══════════════════════════  SNAKE  ═══════════════════════════ -->
