@@ -29,7 +29,9 @@ jobs:
           USER_NAME: ${{ github.repository_owner }}
           OUTPUT_URL: https://raw.githubusercontent.com/${{ github.repository }}/output
         run: |
-          mkdir -p dist
+          # The snake action runs in Docker as root, so take ownership of dist
+          sudo mkdir -p dist
+          sudo chown -R "$(id -u):$(id -g)" dist
 
           # save_card <file> <text a good card contains> <url>
           save_card() {
