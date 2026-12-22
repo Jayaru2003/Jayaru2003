@@ -24,6 +24,41 @@ jobs:
             dist/github-contribution-grid-snake.svg
             dist/github-contribution-grid-snake-dark.svg?palette=github-dark
 
+      - name: Save streak and activity graph cards
+        env:
+          USER_NAME: ${{ github.repository_owner }}
+          OUTPUT_URL: https://raw.githubusercontent.com/${{ github.repository }}/output
+        run: |
+          mkdir -p dist
+
+          # save_card <file> <text a good card contains> <url>
+          save_card() {
+            local file="$1" marker="$2" url="$3" tmp
+            tmp="$(mktemp)"
+            for attempt in 1 2 3 4 5; do
+              if curl -fsSL --max-time 40 "$url" -o "$tmp" \
+                && grep -q "<svg" "$tmp" && grep -q "$marker" "$tmp"; then
+                cp "$tmp" "dist/$file"
+                echo "$file: updated"
+                return 0
+              fi
+              echo "$file: attempt $attempt failed"
+              sleep "${RETRY_DELAY:-15}"
+            done
+            # Service is down: keep the last good copy
+            if curl -fsSL --max-time 40 "$OUTPUT_URL/$file" -o "$tmp" && grep -q "$marker" "$tmp"; then
+              cp "$tmp" "dist/$file"
+              echo "::warning::$file: service down, kept previous copy"
+            else
+              echo "::warning::$file: service down and no previous copy"
+            fi
+          }
+
+          save_card streak.svg "Current Streak" \
+            "https://streak-stats.demolab.com/?user=${USER_NAME}&theme=tokyonight&hide_border=true&border_radius=12"
+          save_card activity-graph.svg "Contribution Graph" \
+            "https://github-readme-activity-graph-dun.vercel.app/graph?username=${USER_NAME}&theme=tokyo-night&hide_border=true&area=true&radius=12"
+
       - name: Deploy Snake
         uses: peaceiris/actions-gh-pages@v4
         with:
