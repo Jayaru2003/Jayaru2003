@@ -142,11 +142,11 @@ currently:
 </p>
 
 <p align="center">
-  <img src="https://streak-stats.demolab.com?user=Jayaru2003&theme=tokyonight&hide_border=true&border_radius=12" />
+  <img alt="GitHub streak" src="https://raw.githubusercontent.com/Jayaru2003/Jayaru2003/output/streak.svg" />
 </p>
 
 <p align="center">
-  <img width="100%" src="https://github-readme-activity-graph-dun.vercel.app/graph?username=Jayaru2003&theme=tokyo-night&hide_border=true&area=true&radius=12" />
+  <img width="100%" alt="Contribution activity graph" src="https://raw.githubusercontent.com/Jayaru2003/Jayaru2003/output/activity-graph.svg" />
 </p>
 
 <!-- ═══════════════════════════  SNAKE  ═══════════════════════════ -->
