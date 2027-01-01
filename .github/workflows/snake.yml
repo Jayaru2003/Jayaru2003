@@ -61,6 +61,40 @@ jobs:
           save_card activity-graph.svg "Contribution Graph" \
             "https://github-readme-activity-graph-dun.vercel.app/graph?username=${USER_NAME}&theme=tokyo-night&hide_border=true&area=true&radius=12"
 
+      - name: Generate stats card
+        continue-on-error: true
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: stats
+          options: username=${{ github.repository_owner }}&show_icons=true&theme=tokyonight&hide_border=true&rank_icon=github&border_radius=12
+          path: dist/stats.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: "true"
+
+      - name: Generate top languages card
+        continue-on-error: true
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: top-langs
+          options: username=${{ github.repository_owner }}&layout=compact&theme=tokyonight&hide_border=true&border_radius=12&langs_count=8
+          path: dist/top-langs.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: "true"
+
+      - name: Keep previous cards if generation failed
+        env:
+          OUTPUT_URL: https://raw.githubusercontent.com/${{ github.repository }}/output
+        run: |
+          for file in stats.svg top-langs.svg; do
+            [ -s "dist/$file" ] && continue
+            if curl -fsSL --max-time 40 "$OUTPUT_URL/$file" -o "dist/$file"; then
+              echo "::warning::$file: generation failed, kept previous copy"
+            else
+              rm -f "dist/$file"
+              echo "::warning::$file: generation failed and no previous copy"
+            fi
+          done
+
       - name: Deploy Snake
         uses: peaceiris/actions-gh-pages@v4
         with:
